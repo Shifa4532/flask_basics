@@ -1,4 +1,4 @@
-from flask import Flask, render_template, url_for, request, jsonify
+from flask import Flask, render_template, url_for, request, jsonify, flash
 
 app = Flask(__name__, static_folder="assets")
 
@@ -14,6 +14,10 @@ def welcome():
             "message" : "welcome"
         }
     return jsonify(data), 200
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
